@@ -286,18 +286,32 @@ h3{font-size:1rem}
 .radar-foot a{color:var(--a);text-decoration:none;font-weight:700}
 @media(max-width:600px){.radar-head{padding:19px 18px 15px}.radar-toolbar{padding:10px 18px}.radar-list{padding:4px 18px;max-height:55vh}.radar-foot{padding:12px 18px;flex-direction:column}.radar-trigger{padding:9px 13px}}
 
+
+/* ===== intro: 7s loader, then captcha ===== */
+#intro.ic-loading .in-cap,#intro.ic-loading .in-btn{display:none}
+.ic-load{display:none}
+#intro.ic-loading .ic-load{display:block;margin:8px 0 4px}
+.ic-bar{height:6px;border-radius:6px;background:rgba(120,200,255,.15);overflow:hidden}
+.ic-bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#4de2ff,#9b7bff,#ff6fb5);box-shadow:0 0 14px rgba(77,226,255,.6)}
+.ic-pct{display:flex;justify-content:space-between;gap:10px;margin:10px 0 0;font:600 .72rem var(--mono,monospace);color:#9fb2c4;text-align:left}
+.ic-pct b{color:#4de2ff;font-weight:700}
+.in-cap,.in-btn{animation:cin .7s both}
 </style>
 
 </head>
 
 <body>
 
-<div id="intro" role="dialog" aria-modal="true" aria-label="Welcome to Physics + AI">
+<div id="intro" class="ic-loading" role="dialog" aria-modal="true" aria-label="Welcome to Physics + AI">
   <canvas id="ic" aria-hidden="true"></canvas>
   <div class="ic-card">
     <div class="ic-ph" role="img" aria-label="Physics + AI logo"><span></span></div>
     <h2>Physics + AI</h2>
     <p class="ic-s" style="font-size:1rem;letter-spacing:.04em">Where Physics meets AI</p>
+    <div class="ic-load" role="status" aria-live="polite">
+      <div class="ic-bar"><i id="icBar"></i></div>
+      <p class="ic-pct"><span id="icMsg">Initialising neural lattice…</span><b id="icPct">0%</b></p>
+    </div>
     <div class="in-cap">
       <label for="capi">Type the number shown to continue</label>
       <div class="cap-row"><canvas id="capc" aria-label="Security code"></canvas><button type="button" class="cap-r" id="capr" aria-label="New code">↻</button></div>
@@ -1242,6 +1256,26 @@ route();
 })();
 </script>
 
+<script>
+(function(){
+  var intro=document.getElementById('intro');
+  if(!intro)return;
+  var bar=document.getElementById('icBar'),pct=document.getElementById('icPct'),msg=document.getElementById('icMsg');
+  var DUR=7000,t0=Date.now();
+  var steps=[[0,'Initialising neural lattice…'],[25,'Loading physics models…'],[50,'Calibrating data streams…'],[75,'Securing the gateway…'],[95,'Almost ready…']];
+  var timer=setInterval(function(){
+    var p=Math.min((Date.now()-t0)/DUR,1),n=Math.round(p*100);
+    bar.style.width=n+'%';pct.textContent=n+'%';
+    for(var i=steps.length-1;i>=0;i--){if(n>=steps[i][0]){msg.textContent=steps[i][1];break}}
+    if(p>=1){
+      clearInterval(timer);
+      intro.classList.remove('ic-loading');
+      var f=document.getElementById('capi');
+      if(f){try{f.focus({preventScroll:true})}catch(e){}}
+    }
+  },50);
+})();
+</script>
 </body>
 
 </html>
