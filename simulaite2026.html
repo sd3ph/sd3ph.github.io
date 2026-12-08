@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#070d1c">
 <title>SimulAIte 2026 | Molecular Intelligence &amp; HPC · Registration</title>
-<meta name="claude:search" content="Event page for SimulAIte 2026, a one-day programme at Amrita Vishwa Vidyapeetham, Coimbatore on 22 December 2026. Covers molecular simulation, HPC with LAMMPS, soft matter and AI, with speaker profiles and a registration form. Dark blue conference landing page with an animated particle-flow canvas.">
+<meta name="description" content="SimulAIte 2026: a one-day programme on molecular simulation, HPC and AI at Amrita Vishwa Vidyapeetham, Coimbatore, on 22 December 2026. Register here.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -181,8 +181,9 @@ select option{background:#0a1328;color:var(--text)}textarea{resize:vertical;min-
     <div class="register-info">
       <h3>Who can join</h3>
       <p>Anyone curious about molecular simulation, HPC, physics, chemistry, biology, soft matter and fluids.</p>
-      <ul><li>Registration and inauguration begin at 9:00 AM.</li><li>Every participant will receive an e-certificate.</li><li>Please give an active email address and phone number.</li><li>Venue details and any registration or payment instructions will be shared by the organisers.</li></ul>
-      <div class="note"><b>Registration note:</b> The proposal's preliminary budget refers to a ₹200-per-participant calculation. The final registration fee and payment process are not confirmed in the supplied programme; please verify these with the organisers before collecting payment.</div>
+      <ul><li>Registration and inauguration begin at 9:00 AM.</li><li>Every participant will receive an e-certificate.</li><li>Please give an active email address and phone number.</li><li>Carry a printout of your receipt and your identity card.</li></ul>
+      <div class="note"><b>Registration fee:</b> A nominal fee of ₹200 per participant is charged. Please carry a printout of your registration receipt (generated from this page). After you register, the organisers will email you about payment. Please also carry your identity card for the security check at the entrance.</div>
+      <div class="note"><b>Diversity and Inclusion:</b> Amrita Vishwa Vidyapeetham is committed to ensuring equal and equitable opportunities for all applicants and students, regardless of their gender.</div>
     </div>
     <form id="registrationForm">
       <h3 class="form-title">Participant registration</h3><p class="form-sub">Fields marked * are required.</p>
@@ -244,7 +245,8 @@ let last=0;(function loop(t){requestAnimationFrame(loop);if(t-last<30)return;las
 })();
 </script>
 <script>
-const ENDPOINT='';/* paste the Google Apps Script web-app URL here */
+/* STEP: paste your Google Apps Script web-app URL (ends with /exec) between the quotes */
+const ENDPOINT='https://script.google.com/macros/s/AKfycbygu0k25zEyg1KQMPxm5PTQgqBB6-FaPYAFJPUeKDWJEwfge19xHWQQR-veXHVVkwEs/exec';
 function buildReceipt(jsPDF, qrcode, d){
   var clean=function(s){return String(s==null?'':s).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7E]/g,'?').replace(/\s+/g,' ').trim()};
   var doc=new jsPDF({unit:'mm',format:'a4'});
@@ -265,7 +267,7 @@ function buildReceipt(jsPDF, qrcode, d){
   doc.setFont('helvetica','normal');doc.setFontSize(9);ink([147,164,195]);
   doc.text('One-day programme  |  22 December 2026',W-M,26,{align:'right'});
   // status chip
-  var y=58;
+  var y=54;
   fill([226,245,235]);doc.roundedRect(M,y-6,44,9,4.5,4.5,'F');
   fill([34,150,90]);doc.circle(M+5,y-1.5,1.4,'F');
   doc.setFont('helvetica','bold');doc.setFontSize(9);ink([24,110,66]);
@@ -273,9 +275,9 @@ function buildReceipt(jsPDF, qrcode, d){
   doc.setFont('helvetica','bold');doc.setFontSize(21);ink(INK);
   doc.text('Thank you, '+clean(d.name).split(' ')[0]+'.',M,y+12);
   doc.setFont('helvetica','normal');doc.setFontSize(10.5);ink(MUTED);
-  doc.text('Your registration has been recorded. Please keep this receipt for entry.',M,y+20);
+  doc.text('Your registration has been recorded. Please carry a printout of this receipt for entry.',M,y+20);
   // reference + QR card
-  var cy=y+27,ch=58;
+  var cy=y+27,ch=56;
   fill([244,247,253]);stroke(LINE);doc.setLineWidth(.3);doc.roundedRect(M,cy,W-2*M,ch,3,3,'FD');
   fill(BLUE);doc.rect(M,cy+8,1.2,ch-16,'F');
   doc.setFont('helvetica','bold');doc.setFontSize(8);ink(MUTED);
@@ -309,10 +311,10 @@ function buildReceipt(jsPDF, qrcode, d){
     doc.setFont('helvetica','normal');doc.setFontSize(9);ink(MUTED);doc.text(r[0],M,ry);
     doc.setFont('helvetica','bold');doc.setFontSize(10);ink(INK);
     var ls=doc.splitTextToSize(clean(r[1])||'-',W-2*M-58).slice(0,2);doc.text(ls,M+58,ry);
-    var h=ls.length*5;stroke(LINE);doc.line(M,ry+h-1.2,W-M,ry+h-1.2);ry+=h+2.2;
+    var h=ls.length*5;stroke(LINE);doc.line(M,ry+h-1.2,W-M,ry+h-1.2);ry+=h+1.8;
   });
   // event block
-  var ey=ry+4;
+  var ey=ry+2;
   fill(NAVY);doc.roundedRect(M,ey,W-2*M,28,3,3,'F');
   doc.setFont('helvetica','bold');doc.setFontSize(8.5);ink(GOLD);doc.text('EVENT DETAILS',M+8,ey+8);
   var cols=[['DATE','Tuesday, 22 December 2026'],['TIME','9:00 AM - 4:45 PM'],['VENUE','Amrita Vishwa Vidyapeetham, Coimbatore']];
@@ -323,16 +325,16 @@ function buildReceipt(jsPDF, qrcode, d){
     doc.text(doc.splitTextToSize(k[1],i==2?W-M-8-cx[i]:50),cx[i],ey+20.5);
   });
   // notes
-  var ny=ey+36;
+  var ny=ey+34;
   doc.setFont('helvetica','bold');doc.setFontSize(8.5);ink(BLUE);doc.text('GOOD TO KNOW',M,ny);
-  var notes=['Registration and inauguration begin at 9:00 AM. Please arrive a little early.','Show this receipt (printed or on your phone) at the registration desk.','Every participant receives an e-certificate by email.'];
+  var notes=['Registration and inauguration begin at 9:00 AM. Please arrive a little early.','Carry a printout of this receipt to the registration desk.','Carry your identity card for the security check at the entrance.','Registration fee: Rs. 200 per participant. The organisers will email you about payment.','Every participant receives an e-certificate by email.'];
   doc.setFont('helvetica','normal');doc.setFontSize(9.5);ink(INK);
-  notes.forEach(function(t,i){fill(GOLD);doc.circle(M+1.2,ny+5.6+i*6,.9,'F');doc.text(t,M+5,ny+6.4+i*6)});
+  notes.forEach(function(t,i){fill(GOLD);doc.circle(M+1.2,ny+5.6+i*5.6,.9,'F');doc.text(t,M+5,ny+6.4+i*5.6)});
   // footer
-  stroke(LINE);doc.line(M,282,W-M,282);
+  stroke(LINE);doc.line(M,284,W-M,284);
   doc.setFont('helvetica','normal');doc.setFontSize(7.5);ink(MUTED);
-  doc.text('Organised by Amrita School of AI and School of Physical Sciences  |  Coordinators: Dr Suman Dutta, Prof. Dr Sudip K Batabyal',M,287);
-  doc.text('Issued '+clean(d.issued)+(d.sample?'  |  Sample only, not a valid receipt':'  |  System-generated receipt'),M,291.5);
+  doc.text('Organised by Amrita School of AI and School of Physical Sciences  |  Coordinators: Dr Suman Dutta, Prof. Dr Sudip K Batabyal',M,289);
+  doc.text('Issued '+clean(d.issued)+(d.sample?'  |  Sample only, not a valid receipt':'  |  System-generated receipt'),M,293.5);
   return doc;
 }
 
