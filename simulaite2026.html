@@ -122,7 +122,8 @@ select option{background:#0a1328;color:var(--text)}textarea{resize:vertical;min-
 .sdgs-strip:hover .sdgs-track{animation-play-state:paused}
 .sdgs-item{display:flex;align-items:center;gap:7px;flex:none;padding:3px 8px 3px 3px;border:1px solid #ffffff18;border-radius:7px;background:#ffffff08;text-decoration:none;transition:background .2s,border-color .2s}
 .sdgs-item:hover{background:#ffffff12;border-color:#ffffff45}
-.sdgs-item img{display:block;width:42px;height:42px;object-fit:cover;border-radius:4px}
+.sdgs-item img:not([src]){visibility:hidden}
+.sdgs-item img{display:block;width:42px;height:42px;object-fit:contain;border-radius:4px;background:#fff;flex:none}
 .sdgs-item span{display:flex;flex-direction:column;min-width:104px;color:var(--text);font-size:10px;line-height:1.3;font-weight:600}
 .sdgs-item small{font-size:9px;color:var(--muted);font-weight:400;margin-top:2px}
 @keyframes sdg-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -142,16 +143,16 @@ select option{background:#0a1328;color:var(--text)}textarea{resize:vertical;min-
   <div class="sdgs-head">Advancing the United Nation's Sustainable Development Goals</div>
   <div class="sdgs-window"><div class="sdgs-track">
     <div class="sdgs-group">
-    <a class="sdgs-item" href="https://sdgs.un.org/goals/3" target="_blank" rel="noopener" aria-label="SDG 3 Good Health and Well-being"><img src="https://www.un.org/sustainabledevelopment/wp-content/uploads/2019/08/E_SDG_Icons-03.jpg" alt="SDG 3"><span>SDG 3<small>Good Health &amp; Well-being</small></span></a>
-    <a class="sdgs-item" href="https://sdgs.un.org/goals/4" target="_blank" rel="noopener" aria-label="SDG 4 Quality Education"><img src="https://www.un.org/sustainabledevelopment/wp-content/uploads/2019/08/E_SDG_Icons-04.jpg" alt="SDG 4"><span>SDG 4<small>Quality Education</small></span></a>
-    <a class="sdgs-item" href="https://sdgs.un.org/goals/9" target="_blank" rel="noopener" aria-label="SDG 9 Industry Innovation and Infrastructure"><img src="https://www.un.org/sustainabledevelopment/wp-content/uploads/2019/08/E_SDG_Icons-09.jpg" alt="SDG 9"><span>SDG 9<small>Industry, Innovation &amp; Infrastructure</small></span></a>
-    <a class="sdgs-item" href="https://sdgs.un.org/goals/17" target="_blank" rel="noopener" aria-label="SDG 17 Partnerships for the Goals"><img src="https://www.un.org/sustainabledevelopment/wp-content/uploads/2019/08/E_SDG_Icons-17.jpg" alt="SDG 17"><span>SDG 17<small>Partnerships for the Goals</small></span></a>
+    <a class="sdgs-item" href="https://sdgs.un.org/goals/3" target="_blank" rel="noopener" aria-label="SDG 3 Good Health and Well-being"><img loading="eager" decoding="async" src="https://open-sdg.github.io/translations-un-sdg/assets/img/goals/en/3.png" alt="SDG 3"><span>SDG 3<small>Good Health &amp; Well-being</small></span></a>
+    <a class="sdgs-item" href="https://sdgs.un.org/goals/4" target="_blank" rel="noopener" aria-label="SDG 4 Quality Education"><img loading="eager" decoding="async" src="https://open-sdg.github.io/translations-un-sdg/assets/img/goals/en/4.png" alt="SDG 4"><span>SDG 4<small>Quality Education</small></span></a>
+    <a class="sdgs-item" href="https://sdgs.un.org/goals/9" target="_blank" rel="noopener" aria-label="SDG 9 Industry Innovation and Infrastructure"><img loading="eager" decoding="async" src="https://open-sdg.github.io/translations-un-sdg/assets/img/goals/en/9.png" alt="SDG 9"><span>SDG 9<small>Industry, Innovation &amp; Infrastructure</small></span></a>
+    <a class="sdgs-item" href="https://sdgs.un.org/goals/17" target="_blank" rel="noopener" aria-label="SDG 17 Partnerships for the Goals"><img loading="eager" decoding="async" src="https://open-sdg.github.io/translations-un-sdg/assets/img/goals/en/17.png" alt="SDG 17"><span>SDG 17<small>Partnerships for the Goals</small></span></a>
     </div>
     <div class="sdgs-group" aria-hidden="true">
-    <a class="sdgs-item" href="https://sdgs.un.org/goals/3" target="_blank" rel="noopener" aria-label="SDG 3 Good Health and Well-being"><img src="https://www.un.org/sustainabledevelopment/wp-content/uploads/2019/08/E_SDG_Icons-03.jpg" alt="SDG 3"><span>SDG 3<small>Good Health &amp; Well-being</small></span></a>
-    <a class="sdgs-item" href="https://sdgs.un.org/goals/4" target="_blank" rel="noopener" aria-label="SDG 4 Quality Education"><img src="https://www.un.org/sustainabledevelopment/wp-content/uploads/2019/08/E_SDG_Icons-04.jpg" alt="SDG 4"><span>SDG 4<small>Quality Education</small></span></a>
-    <a class="sdgs-item" href="https://sdgs.un.org/goals/9" target="_blank" rel="noopener" aria-label="SDG 9 Industry Innovation and Infrastructure"><img src="https://www.un.org/sustainabledevelopment/wp-content/uploads/2019/08/E_SDG_Icons-09.jpg" alt="SDG 9"><span>SDG 9<small>Industry, Innovation &amp; Infrastructure</small></span></a>
-    <a class="sdgs-item" href="https://sdgs.un.org/goals/17" target="_blank" rel="noopener" aria-label="SDG 17 Partnerships for the Goals"><img src="https://www.un.org/sustainabledevelopment/wp-content/uploads/2019/08/E_SDG_Icons-17.jpg" alt="SDG 17"><span>SDG 17<small>Partnerships for the Goals</small></span></a>
+    <a class="sdgs-item" href="https://sdgs.un.org/goals/3" target="_blank" rel="noopener" aria-label="SDG 3 Good Health and Well-being"><img loading="eager" decoding="async" src="https://open-sdg.github.io/translations-un-sdg/assets/img/goals/en/3.png" alt="SDG 3"><span>SDG 3<small>Good Health &amp; Well-being</small></span></a>
+    <a class="sdgs-item" href="https://sdgs.un.org/goals/4" target="_blank" rel="noopener" aria-label="SDG 4 Quality Education"><img loading="eager" decoding="async" src="https://open-sdg.github.io/translations-un-sdg/assets/img/goals/en/4.png" alt="SDG 4"><span>SDG 4<small>Quality Education</small></span></a>
+    <a class="sdgs-item" href="https://sdgs.un.org/goals/9" target="_blank" rel="noopener" aria-label="SDG 9 Industry Innovation and Infrastructure"><img loading="eager" decoding="async" src="https://open-sdg.github.io/translations-un-sdg/assets/img/goals/en/9.png" alt="SDG 9"><span>SDG 9<small>Industry, Innovation &amp; Infrastructure</small></span></a>
+    <a class="sdgs-item" href="https://sdgs.un.org/goals/17" target="_blank" rel="noopener" aria-label="SDG 17 Partnerships for the Goals"><img loading="eager" decoding="async" src="https://open-sdg.github.io/translations-un-sdg/assets/img/goals/en/17.png" alt="SDG 17"><span>SDG 17<small>Partnerships for the Goals</small></span></a>
     </div>
   </div></div>
 </div>
